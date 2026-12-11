@@ -8,11 +8,12 @@
 Setup<BuildData>(
     static context => {
         InstallTool("dotnet:https://api.nuget.org/v3/index.json?package=DPI&version=2026.12.9.594");
-        InstallTool("dotnet:https://api.nuget.org/v3/index.json?package=GitVersion.Tool&version=6.8.2");
+        InstallTool("dotnet:https://api.nuget.org/v3/index.json?package=GitVersion.Tool&version=7.0.1");
 
         var assertedVersions = context.GitVersion(new GitVersionSettings
             {
-                OutputType = GitVersionOutput.Json
+                OutputType = GitVersionOutput.Json,
+                MinToolVersion = 7
             });
 
         var buildDate = DateTime.UtcNow;
