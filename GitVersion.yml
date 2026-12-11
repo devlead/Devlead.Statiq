@@ -1,16 +1,18 @@
-next-version: 0.0.1
-branches:
-  main:
-    mode: ContinuousDelivery
-    label: ''
-    increment: Minor
-    prevent-increment:
-      of-merged-branch: false
-      when-branch-merged: true # new branch related property
-      when-current-commit-tagged: true
-    track-merge-target: false
-  develop:
-    mode: ContinuousDeployment
-    label: alpha
-    increment: Patch
-    track-merge-target: true
+calculation:
+  branches:
+    main:
+      increment: Minor
+      label: ''
+      mode: ContinuousDelivery
+      prevent-increment:
+        of-merged-branch: false
+        when-branch-merged: true
+        when-current-commit-tagged: true
+      track-merge-target: false
+    develop:
+      increment: Patch
+      label: alpha
+      mode: ContinuousDeployment
+      track-merge-target: true
+  next-version: 0.0.1
+output: {}
