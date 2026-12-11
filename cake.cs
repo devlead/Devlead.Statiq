@@ -12,7 +12,8 @@ Setup<BuildData>(
 
         var assertedVersions = context.GitVersion(new GitVersionSettings
             {
-                OutputType = GitVersionOutput.Json
+                OutputType = GitVersionOutput.Json,
+                MinToolVersion = 7
             });
 
         var buildDate = DateTime.UtcNow;
